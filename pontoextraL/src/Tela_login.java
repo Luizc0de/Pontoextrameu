@@ -17,33 +17,42 @@ public class Tela_login {
         wallpaper.setBounds(-100, 0, 738, 594);
         wallpaper.setVisible(true);
 
-        userLabel.setBounds(220, 255, 55, 25);
+        userLabel.setBounds(140, 255, 55, 25);
         userLabel.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         userLabel.setOpaque(true);
         userLabel.setBackground(java.awt.Color.WHITE);
         window.add(userLabel);
 
-        userText.setBounds(280, 255, 165, 25);
+        userText.setBounds(200, 255, 165, 25);
         window.add(userText);
 
-        passwordLabel.setBounds(220, 340, 42, 25);
+        passwordLabel.setBounds(140, 340, 42, 25);
         passwordLabel.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         passwordLabel.setOpaque(true); 
         passwordLabel.setBackground(java.awt.Color.WHITE);
         window.add(passwordLabel);
 
-        passwordText.setBounds(280, 340, 165, 25);
+        passwordText.setBounds(200, 340, 165, 25);
         window.add(passwordText);
 
-        loginButton.setBounds(280, 410, 80, 25);
+        loginButton.setBounds(210, 410, 80, 25);
         window.add(loginButton);
         loginButton.addActionListener(e -> {
-           window.dispose();
-           new Tela_inicial();
+            authenticate();
         });
         
         window.add(wallpaper);
         window.setVisible(true);
        
+    }
+    private void authenticate(){
+            String user = userText.getText();
+            String password = new String(passwordText.getPassword());
+            if (user.equals("admin") && password.equals("admin123")) {
+                window.dispose();
+                new Tela_inicial();
+            } else {
+                JOptionPane.showMessageDialog(window, "Usuário ou senha incorretos. Tente novamente.");
+            }
     }
 }

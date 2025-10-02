@@ -1,5 +1,5 @@
 public class App {
     public static void main(String[] args) throws Exception {
-        new Tela_login();
+        new Tela_imc();
     }
 }
