@@ -43,14 +43,7 @@ public class Tela_imc {
         calculateButton.setBounds(70, 180, 120, 25);
         window.add(calculateButton);
         calculateButton.addActionListener(e -> {
-            try {
-                double weight = Double.parseDouble(weightText.getText());
-                double height = Double.parseDouble(heightText.getText());
-                double imc = weight / (height * height);
-                resultLabel.setText(String.format("Seu IMC é: %.2f", imc));
-            } catch (NumberFormatException ex) {
-                JOptionPane.showMessageDialog(window, "Por favor, insira valores numéricos válidos.");
-            }
+           
         });
 
         resultLabel.setBounds(200, 50, 130, 158);
@@ -61,7 +54,37 @@ public class Tela_imc {
 
         window.setVisible(true);
     }
-
+    private void calculateIMC() {
+        try {
+            double weight = Double.parseDouble(weightText.getText());
+            double height = Double.parseDouble(heightText.getText());
+            double imc = weight / (height * height);
+            
+            switch(imc){
+                case 20.0, 24.9: 
+                    resultLabel.setIcon(new ImageIcon(getClass().getResource("/normal.png")));
+                    break;
+                case 25.0, 29.9:
+                    resultLabel.setIcon(new ImageIcon(getClass().getResource("/sobrepeso.png")));
+                    break;
+                case 30.0, 34.9:
+                    resultLabel.setIcon(new ImageIcon(getClass().getResource("/obesidade1.png")));
+                    break;
+                case 35.0, 39.9:
+                    resultLabel.setIcon(new ImageIcon(getClass().getResource("/obesidade2.png")));
+                    break;
+                case 40.0, 99.9:
+                    resultLabel.setIcon(new ImageIcon(getClass().getResource("/obesidade3.png")));
+                    break;
+                default:
+                    JOptionPane.showMessageDialog(window, "IMC fora do intervalo esperado.");
+                    break;
+    
+            }
+        } catch (NumberFormatException e) {
+            JOptionPane.showMessageDialog(window, "Por favor, insira valores válidos para peso e altura.");
+        }
+    }
    
 
 }
